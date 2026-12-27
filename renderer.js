@@ -1,3 +1,16 @@
+if (!window.jarvis) {
+  const es = new EventSource('/api/events');
+  const post = (url, body, headers) => fetch(url, { method: 'POST', body, headers });
+  window.jarvis = {
+    onMessage: (cb) => es.addEventListener('message', (e) => cb(JSON.parse(e.data))),
+    onPaused: (cb) => es.addEventListener('paused', (e) => cb(JSON.parse(e.data))),
+    onStatus: () => {},
+    toggle: () => post('/api/toggle'),
+    text: (text) => post('/api/text', JSON.stringify({ text }), { 'Content-Type': 'application/json' }),
+    file: async (f) => post('/api/file?name=${encodeURLComponent(f.name)}', await f.arrayBuffer()),
+  audio: async () => { throw new Error('use text box in web mode'); },
+  };
+}
 const $ = (id) => document.getElementById(id);
 let listening = false, paused = false, mic;
 const setStatus = (t) => { $('status').textContent = t; };
