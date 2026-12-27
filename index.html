@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Jarvis</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;height:100vh;display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box;font:14px "Segoe UI",sans-serif;background:light-dark(#f6f8fa,#161b26);color:light-dark(#1c2233,#e8ebf4)}
+header{display:flex;gap:8px;align-items:center}#status{flex:1;font-weight:600}
+button,input{font:inherit;padding:7px 10px;border:1px solid #7a849c;border-radius:6px;background:transparent;color:inherit}
+details{color:light-dark(#4a5470,#aab3cb)}
+#drop{border:2px dashed #6750d8;border-radius:8px;padding:10px;text-align:center}
+#log{flex:1;overflow-y:auto}#log p{margin:6px 0;overflow-wrap:anywhere}
+</style></head><body>
+<header><span id="status">Mic off</span><button id="mic">Start mic</button><button id="pause">Pause</button></header>
+<details open><summary>Try saying</summary>“Open GitHub”<br>“Create a repository named jarvis”<br>“Add route.ts to jarvis”<br>“Pause” or “Resume”</details>
+<div id="drop">Drop files here</div>
+<div id="log" aria-live="polite"></div>
+<form id="form"><input id="box" placeholder="Or type a command" style="width:100%;box-sizing:border-box"></form>
+<script src="renderer.js"></script>
+</body></html>
