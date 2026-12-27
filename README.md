@@ -4,7 +4,8 @@ Talk to GitHub instead of clicking through it. Jarvis is a small floating window
 
 Built for the **AI Agent Hackathon 2026**.
 
-<!-- Add a screenshot or demo video link here: ![Jarvis demo](demo.gif) -->
+URL --> https://ai-github-agent-m7th.onrender.com/
+(note: hosted on render free tier - please allow 30 seconds for initial wake up.)
 
 ## What it can do
 
