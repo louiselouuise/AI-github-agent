@@ -1,0 +1,22 @@
+{
+  "name": "jarvis",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "electron": "electron ."
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@huggingface/transformers": "^4.3.2",
+    "dotenv": "^18.0.10",
+    "octokit": "^5.0.7"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  },
+  "allowScripts": {
+    "electron@45.8.2": true
+  }
+}
